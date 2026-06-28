@@ -299,7 +299,12 @@ function getAudioSource(album) {
   if (!album) return "";
   const basePath = album.cover.replace(/^\/covers\//, "/audio/").replace(/\.jpg$/, "");
   const extension = album.title === "Deemo Official Soundtrack Vol.1" ? ".flac" : ".mp3";
-  return `${basePath}${extension}`;
+  return getPublicAssetPath(`${basePath}${extension}`);
+}
+
+function getPublicAssetPath(path) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return `${base}${path}`;
 }
 
 function App() {
@@ -411,7 +416,11 @@ function App() {
             tabIndex={0}
             style={{ "--i": index }}
           >
-            <img src={album.cover} alt={`${album.title} album cover`} loading="lazy" />
+            <img
+              src={getPublicAssetPath(album.cover)}
+              alt={`${album.title} album cover`}
+              loading="lazy"
+            />
             <div className="album-meta">
               <h2>{album.title}</h2>
               <p>
